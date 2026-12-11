@@ -53,12 +53,13 @@ export const VENUES = [
 		kind: 'Speciality coffee shop',
 		logo: 'number-8',
 		blurb:
-			'120 items across fourteen sections, in Al Ain. Every screenshot on this site is shot from this menu.',
-		menuUrl: SITE.demoMenuUrl,
+			'Number Eight Speciality Coffee in Al Ain, serving a wide selection of specialty coffee and café favourites.',
+		menuUrl:
+			'https://menu.astro-menu.com/qr-menu?businessProfileID=mbiRz8YmVGjOTvtknUOq&branchID=2EKctRFUaA06pGIvAT2D&tableID=upxdTRj5NaTRl68f6ly0',
 		nameAr: 'نمبر إيت للقهوة المختصة',
 		kindAr: 'مقهى قهوة مختصة',
 		blurbAr:
-			'120 صنفًا في أربعة عشر قسمًا، في العين. كل لقطة شاشة على هذا الموقع مأخوذة من هذه القائمة.'
+			'نمبر إيت للقهوة المختصة في العين، يقدّم تشكيلة واسعة من القهوة المختصة ومفضلات المقاهي.'
 	},
 	{
 		id: 'foamy',
@@ -295,10 +296,10 @@ export const SCREENS = [
 	{
 		file: 'menu-sections.png',
 		title: 'Sections that stay put',
-		body: 'Section chips pin to the top. Guests jump straight to Brewed Coffee without scrolling past breakfast.',
+		body: 'Section chips pin to the top. Guests can jump straight to Specialty Coffee or Cold Coffee.',
 		tall: false,
 		titleAr: 'أقسام ما بتتحرك من مكانها',
-		bodyAr: 'أزرار الأقسام تثبت فوق. الزبون يوصل مباشرة لقسم القهوة المحمّصة بدون ما يمرّق عقسم الفطور.'
+		bodyAr: 'أزرار الأقسام تثبت فوق. الزبون يوصل مباشرة للقهوة المختصة أو القهوة الباردة.'
 	},
 	{
 		file: 'item-detail.png',
@@ -311,10 +312,10 @@ export const SCREENS = [
 	{
 		file: 'filter-meal-type.png',
 		title: 'Filter to what they want',
-		body: 'Iced, decaf, healthy, light portion — 120 items narrow to five in two taps.',
+		body: 'Filter the menu by meal type and narrow the choices in two taps.',
 		tall: false,
 		titleAr: 'فلترة على قد الطلب',
-		bodyAr: 'مثلج، بدون كافيين، صحي، حصة خفيفة — 120 صنف بيصيروا خمسة بضغطتين بس.'
+		bodyAr: 'صفّي القائمة حسب نوع الوجبة وضيّق الخيارات بضغطتين.'
 	},
 	{
 		file: 'language-switch.png',

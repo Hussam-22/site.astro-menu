@@ -133,9 +133,9 @@ export const FAQ_GROUPS: FaqGroup[] = [
 			},
 			{
 				q: 'Can guests filter a long menu?',
-				a: 'Yes. Guests filter by meal type — hot, cold, decaf, healthy, light portion, sweet — and jump between sections from chips pinned at the top of the screen. On a 120-item menu that is the difference between finding a drink in seconds and giving up.',
+				a: 'Yes. Guests filter by meal type — hot, cold, decaf, healthy, light portion, sweet — and jump between sections from chips pinned at the top of the screen. On a long menu that is the difference between finding a drink in seconds and giving up.',
 				qAr: 'هل يقدر الزبون يصفّي منيو طويل؟',
-				aAr: 'أكيد. الزبون بيصفّي حسب نوع الوجبة — ساخن، بارد، بلا كافيين، صحي، حصة خفيفة، حلو — وبيتنقل بين الأقسام من أزرار مثبتة أعلى الشاشة. بمنيو فيه 120 صنف، هاد هو الفرق بين إيجاد مشروب خلال ثوانٍ وبين الاستسلام.'
+				aAr: 'أكيد. الزبون بيصفّي حسب نوع الوجبة — ساخن، بارد، بلا كافيين، صحي، حصة خفيفة، حلو — وبيتنقل بين الأقسام من أزرار مثبتة أعلى الشاشة. بالقائمة الطويلة، هاد هو الفرق بين إيجاد مشروب خلال ثوانٍ وبين الاستسلام.'
 			},
 			{
 				q: 'Does it work without an internet connection?',

@@ -19,29 +19,29 @@ const screenshot = (file: string) =>
 	screenFiles[`../assets/screens/${file}`]?.default as ImageMetadata
 
 const title = 'Live QR menu demo'
-const description = `Open a real Astro-Menu menu — ${SITE.demoVenueName}, 120 items live in Al Ain. Filter by meal type, switch to Arabic, open a dish. No sign-up.`
+const description = `Open a real Astro-Menu menu — ${SITE.demoVenueName} in Kalba. Browse the drinks and desserts, explore the language picker, and open a dish. No sign-up.`
 
 /** Ordered so each one exercises a different claim made elsewhere on the site. */
 const TRY = [
 	{
 		n: '01',
-		do: 'Scroll to Brewed Coffee using the chips at the top',
-		why: 'Fourteen sections stay one tap apart, however long the menu gets.'
+		do: 'Scroll to Specialty Coffee using the chips at the top',
+		why: 'Section chips keep every part of the menu one tap away.'
 	},
 	{
 		n: '02',
-		do: 'Open the filter and choose Decaf, then Cold Beverages',
-		why: 'A 120-item menu narrows to a shortlist in two taps.'
+		do: 'Open the filter and choose a meal type',
+		why: 'Narrow the choices to the kind of drink you want.'
 	},
 	{
 		n: '03',
-		do: 'Tap the globe and switch the menu to Arabic',
-		why: 'The whole menu translates and relays itself right-to-left.'
+		do: 'Open the language picker',
+		why: 'Guests can choose from the languages a venue has enabled.'
 	},
 	{
 		n: '04',
-		do: 'Open V60 Geisha and look at the sizes',
-		why: 'Each portion carries its own price, on the item itself.'
+		do: 'Open V60 Panama Janson Geisha',
+		why: 'See the full description and price on the item page.'
 	},
 	{
 		n: '05',
@@ -70,7 +70,7 @@ const TRY = [
 					as="h1"
 					eyebrow="Live demo"
 					title="This is not a mockup"
-					lede={`It is the working menu of ${SITE.demoVenueName} in Al Ain — 120 items, fourteen sections, running on Astro-Menu right now. Open it on your phone if you can; that is where your guests will see it.`}
+					lede={`It is the working menu of ${SITE.demoVenueName} in Kalba, with specialty coffee, cold drinks and desserts. Open it on your phone if you can; that is where your guests will see it.`}
 				/>
 				<div class="mt-8 flex flex-wrap gap-4">
 					<Button href={SITE.demoMenuUrl} external size="lg">Open the live menu</Button>

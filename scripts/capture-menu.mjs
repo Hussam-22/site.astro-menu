@@ -1,5 +1,5 @@
 /**
- * Re-shoots the product screenshots from a REAL customer menu.
+ * Re-shoots the product screenshots from Foamy Coffee Cafe's real menu.
  *
  * The site claims every screenshot is a live menu rather than a render, so
  * these must come from the live app. Re-run this whenever the reference venue
@@ -10,7 +10,7 @@ import { mkdir } from 'node:fs/promises'
 
 const BASE = 'https://menu.astro-menu.com'
 const Q =
-	'businessProfileID=MSoxzRsPzpahDlGdoFMY&branchID=2EKctRFUaA06pGIvAT2D&tableID=upxdTRj5NaTRl68f6ly0'
+	'businessProfileID=mbiRz8YmVGjOTvtknUOq&branchID=2EKctRFUaA06pGIvAT2D&tableID=upxdTRj5NaTRl68f6ly0'
 const OUT = 'src/assets/screens'
 
 await mkdir(OUT, { recursive: true })
@@ -25,7 +25,7 @@ const ctx = await browser.newContext({
 })
 const page = await ctx.newPage()
 
-const settle = async (ms = 2600) => {
+const settle = async (ms = 2600, waitForVenueImages = false) => {
 	await page.waitForTimeout(ms)
 	// Force every lazy image to decode before the shutter.
 	await page.evaluate(async () => {
@@ -36,6 +36,20 @@ const settle = async (ms = 2600) => {
 			[...document.images].filter((i) => !i.complete).map((i) => i.decode().catch(() => {}))
 		)
 	})
+	// The venue cover and mark fade in after the storage images decode. Wait
+	// for those real Foamy assets before saving the landing-page screenshot.
+	if (waitForVenueImages) {
+		await page
+			.waitForFunction(
+				() => {
+					const foamy = [...document.images].filter((img) => img.alt.includes('FOAMY'))
+					return foamy.length >= 2 && foamy.every((img) => img.complete && img.naturalWidth > 0)
+				},
+				null,
+				{ timeout: 15000 }
+			)
+			.catch(() => {})
+	}
 	await page.waitForTimeout(900)
 }
 
@@ -46,16 +60,14 @@ const shoot = async (name) => {
 
 console.log('venue landing')
 await page.goto(`${BASE}/qr-menu?${Q}`, { waitUntil: 'domcontentloaded', timeout: 60000 })
-await settle()
+await settle(2600, true)
 await shoot('landing')
 
 console.log('menu + sections')
 await page.goto(`${BASE}/qr-menu/menu?${Q}`, { waitUntil: 'domcontentloaded', timeout: 60000 })
 await settle()
-// The first section (Breakfast) has no item descriptions, so the top of the
-// menu screenshots as a column of names against a lot of empty white. Jump to
-// a section whose items are written out properly.
-const chip = await page.$('button:text-is("Croissant")')
+// Show the menu section with Foamy's specialty coffee descriptions.
+const chip = await page.$('button:text-is("SPECIALTY COFFEE")')
 if (chip) {
 	await chip.click()
 	await page.waitForTimeout(1600)
@@ -92,10 +104,8 @@ await page.waitForTimeout(1400)
 await shoot('language-switch')
 
 console.log('item detail')
-// Picked deliberately: Kalita carries a full description AND four priced
-// sizes, so the shot demonstrates portions rather than a bare name and number.
-// scripts/probe-meals.mjs ranks every dish if this one ever disappears.
-const MEAL = 'ZEeWPMd9iuwJYIfSh2Jb'
+// Foamy's Panama Geisha has a full description and a size option.
+const MEAL = 'hw8MelpaEDCYDlcRYbDO'
 await page.goto(`${BASE}/qr-menu/meal/${MEAL}?${Q}`, {
 	waitUntil: 'domcontentloaded',
 	timeout: 60000

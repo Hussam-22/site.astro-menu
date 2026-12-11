@@ -9,15 +9,15 @@ export const SITE = {
 	loginUrl: 'https://app.astro-menu.com/login',
 	locale: 'en_AE',
 	/**
-	 * A real, live customer menu — Number Eight Speciality Coffee, Al Ain.
-	 * Every screenshot on this site comes from it, and /demo links straight to
-	 * it. If this venue ever leaves, swap the URL here and reshoot the gallery.
+	 * The live Foamy Coffee Cafe menu shown throughout the site. Keep the
+	 * separate Number Eight venue entry in src/data/content.ts so the real
+	 * venues section continues to represent all customers.
 	 */
 	demoMenuUrl:
-		'https://menu.astro-menu.com/qr-menu/menu?businessProfileID=MSoxzRsPzpahDlGdoFMY&branchID=2EKctRFUaA06pGIvAT2D&tableID=upxdTRj5NaTRl68f6ly0',
+		'https://menu.astro-menu.com/qr-menu/menu?businessProfileID=mbiRz8YmVGjOTvtknUOq&branchID=2EKctRFUaA06pGIvAT2D&tableID=upxdTRj5NaTRl68f6ly0',
 	demoVenueUrl:
-		'https://menu.astro-menu.com/qr-menu?businessProfileID=MSoxzRsPzpahDlGdoFMY&branchID=2EKctRFUaA06pGIvAT2D&tableID=upxdTRj5NaTRl68f6ly0',
-	demoVenueName: 'Number Eight Speciality Coffee'
+		'https://menu.astro-menu.com/qr-menu?businessProfileID=mbiRz8YmVGjOTvtknUOq&branchID=2EKctRFUaA06pGIvAT2D&tableID=upxdTRj5NaTRl68f6ly0',
+	demoVenueName: 'Foamy Coffee Cafe'
 } as const
 
 /* ---------------------------------------------------------------------------
