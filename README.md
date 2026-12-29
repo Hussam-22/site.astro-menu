@@ -130,18 +130,9 @@ curl -s "http://web.archive.org/cdx/search/cdx?url=astro-menu.com*&output=text&f
 Worth re-running before any future restructure. Search Console alone will
 under-report what a rebuild is about to break.
 
-Most entries are `permanent: true` (a 308) to the closest surviving page. **Two
-are deliberately `permanent: false`** (a 307), and must stay that way:
-
-| URL | Impressions lost | Why temporary |
-| --- | --- | --- |
-| `/blog/qr-menus-in-hotel-and-hospitality` | 625 | To be rewritten at this exact URL |
-| `/blog/phygital-restaurant` | 273 | To be rewritten at this exact URL |
-
-A 307 tells Google the URL is coming back, so it keeps the original indexed and
-holds the ranking open. A 308 would tell it to swap in the destination page
-permanently and throw the ranking away. Delete these two entries when the posts
-are republished — do not "fix" them to `permanent: true`.
+Retired paths use permanent redirects (308) to the closest surviving page. The hotel
+and hospitality guide and the phygital restaurant article now live at their original
+URLs, so both are served directly and listed in the sitemap.
 
 Three entries point at `/blog` itself (`future-of-dining`,
 `reinventing-the-drive-thru`, `why-your-restaurant-needs-a-blog`). Google treats

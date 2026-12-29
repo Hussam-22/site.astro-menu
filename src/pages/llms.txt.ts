@@ -13,7 +13,7 @@ import { ALL_FAQS } from '../data/faqs'
  * claiming something the site does not.
  */
 export const GET: APIRoute = async () => {
-	const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+	const posts = (await getCollection('blog', ({ data, id }) => !data.draft && !id.startsWith('ar/'))).sort(
 		(a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
 	)
 
@@ -27,18 +27,8 @@ payment processing and no commission of any kind.
 
 ## Pricing
 
-Standard rate, for the UAE and the rest of the world:
-
-- ${PRICE.monthly} per month (${PRICE.monthlyAed}), billed monthly.
-- ${PRICE.annualPerMonth} per month when billed yearly at ${PRICE.annualTotal} (${PRICE.annualTotalAed}).
-- Yearly billing saves ${PRICE.annualSaving}, about ${PRICE.annualSavingPercent}%.
-
-Syria is priced separately for the Syrian market, in US dollars:
-
-- ${PRICES.sy.monthly} per month, billed monthly.
-- ${PRICES.sy.annualPerMonth} per month when billed yearly at ${PRICES.sy.annualTotal}, saving ${PRICES.sy.annualSaving} (about ${PRICES.sy.annualSavingPercent}%).
-
-Both regions get the identical product; only the price differs.
+- ${PRICE.monthly} per month (${PRICES.USD.monthly}).
+- ${PRICE.annualTotal} per year (${PRICES.USD.annualTotal}), saving ${PRICE.annualSaving} or about ${PRICE.annualSavingPercent}% compared with monthly billing.
 
 - ${PRICE.trialDays}-day free trial, no card required.
 - No setup fee, no hardware cost, no contract, no commission.

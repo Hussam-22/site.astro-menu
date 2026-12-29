@@ -10,9 +10,7 @@ import FaqList from '../components/ui/FaqList.astro'
 import CtaBand from '../components/ui/CtaBand.astro'
 import Sticker from '../components/ui/Sticker.astro'
 import Price from '../components/ui/Price.astro'
-import Regional from '../components/ui/Regional.astro'
-import RegionNote from '../components/ui/RegionNote.astro'
-import { SITE, PRICE, PRICES } from '../config/site'
+import { SITE, PRICE } from '../config/site'
 import { NOT_INCLUDED } from '../data/plan'
 import { FAQ_GROUPS } from '../data/faqs'
 import { crumbSchema, faqSchema } from '../utils/schema'
@@ -20,7 +18,7 @@ import { crumbSchema, faqSchema } from '../utils/schema'
 const pricingFaqs = FAQ_GROUPS.find((g) => g.heading === 'Pricing')!.items
 
 const title = `Pricing — ${PRICE.monthly} a month, one plan`
-const description = `${PRICE.monthly} a month, or ${PRICE.annualPerMonth} a month billed yearly (${PRICE.annualTotal}). Unlimited menus, items and views. No setup fee, no commission, no contract.`
+const description = `${PRICE.monthly} a month, or ${PRICE.annualTotal} a year. Unlimited menus, items and views. No setup fee, no commission, no contract.`
 
 const product = {
 	'@context': 'https://schema.org',
@@ -33,7 +31,7 @@ const product = {
 			'@type': 'Offer',
 			name: 'Monthly',
 			price: String(PRICE.monthlyAmount),
-			priceCurrency: 'USD',
+			priceCurrency: PRICE.currency,
 			url: `${SITE.domain}/pricing`,
 			availability: 'https://schema.org/InStock'
 		},
@@ -41,7 +39,7 @@ const product = {
 			'@type': 'Offer',
 			name: 'Yearly',
 			price: String(PRICE.annualTotalAmount),
-			priceCurrency: 'USD',
+			priceCurrency: PRICE.currency,
 			url: `${SITE.domain}/pricing`,
 			availability: 'https://schema.org/InStock'
 		}
@@ -75,7 +73,6 @@ const product = {
 		</div>
 		<div class="mt-12">
 			<PricingCard id="plan" as="h2" />
-			<RegionNote />
 		</div>
 	</Section>
 
@@ -113,12 +110,6 @@ const product = {
 					title="Compare it to the<br />print bill, not to software"
 					lede="Most venues are not choosing between two apps. They are choosing between a subscription and a printer's invoice."
 				/>
-				{/*
-					The print figures are a stated assumption, not a claim about any
-					particular venue — the arithmetic is shown so a reader can substitute
-					their own. They live in the price book because they differ by region:
-					a print run in Damascus does not cost what one in Dubai costs.
-				*/}
 				<p class="text-ink-soft mt-6 text-lg text-pretty">
 					A venue that reprints its menu {PRICE.printRunsPerYear} times a year at around <Price
 						field="printCostPerRun"
@@ -132,40 +123,33 @@ const product = {
 				</p>
 			</div>
 
-			<div class="bg-card slab-lg rounded-[1.5rem] p-8">
+			<div class="bg-card slab-lg min-w-0 rounded-[1.5rem] p-5 sm:p-8">
 				<dl class="tabular divide-line divide-y">
-					<div class="flex items-baseline justify-between gap-6 pb-5">
+					<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 pb-5">
 						<dt class="text-lg font-bold">Astro-Menu, billed yearly</dt>
-						<dd class="font-display text-3xl"><Price field="annualTotal" /><span class="text-lg">/yr</span></dd>
+						<dd class="whitespace-nowrap font-display text-3xl"><Price field="annualTotal" /><span class="text-lg">/yr</span></dd>
 					</div>
-					<div class="flex items-baseline justify-between gap-6 py-5">
+					<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-5">
 						<dt class="text-lg font-bold">Astro-Menu, billed monthly</dt>
-						<dd class="font-display text-3xl">
+						<dd class="whitespace-nowrap font-display text-3xl">
 							<Price field="monthly" /><span class="text-lg">/mo</span>
 						</dd>
 					</div>
-					<div class="flex items-baseline justify-between gap-6 py-5">
+					<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-5">
 						<dt class="text-ink-soft text-lg">Illustrative print spend</dt>
-						<dd class="font-display text-ink-soft text-3xl">
+						<dd class="whitespace-nowrap font-display text-ink-soft text-3xl">
 							<Price field="printYear" /><span class="text-lg">/yr</span>
 						</dd>
 					</div>
-					<div class="flex items-baseline justify-between gap-6 pt-5">
+					<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 pt-5">
 						<dt class="text-lg font-bold">Commission we take</dt>
-						<dd class="font-display text-go text-3xl">{PRICE.zero}</dd>
+						<dd class="whitespace-nowrap font-display text-go text-3xl"><Price field="zero" /></dd>
 					</div>
 				</dl>
 				<ul class="border-line mt-7 space-y-3 border-t pt-6">
 					<li class="flex items-start gap-3 text-lg">
 						<Check class="text-go mt-1.5" />
 						<span>Reprints after a price change: unlimited, and free</span>
-					</li>
-					<li class="flex items-start gap-3 text-lg">
-						<Check class="text-go mt-1.5" />
-						<Regional region="global">
-							In dirhams: {PRICES.global.monthlyAed} a month, {PRICES.global.annualTotalAed} a year
-						</Regional>
-						<Regional region="sy">Billed in US dollars, wherever your card is issued</Regional>
 					</li>
 				</ul>
 			</div>

@@ -1,21 +1,14 @@
 import { PRICE, PRICES, SITE, type PriceBook } from '../config/site'
 
-/**
- * `a` and `aAr` are the standard-rate answers: they are what FaqList paints by
- * default and, more importantly, what goes into the FAQPage JSON-LD, which has
- * no region and no way to express one. Where an answer quotes a price, `aSy`
- * and `aArSy` carry the Syrian wording alongside it and FaqList paints
- * whichever the visitor's region calls for.
- */
-export type Faq = { q: string; a: string; qAr: string; aAr: string; aSy?: string; aArSy?: string }
+export type Faq = { q: string; a: string; qAr: string; aAr: string; aUsd?: string; aArUsd?: string }
 export type FaqGroup = { heading: string; items: Faq[]; headingAr: string }
 
 /** One template, both price books — so the two answers can never drift apart. */
 const cost = (p: PriceBook) =>
-	`Astro-Menu is ${p.monthly} per month, or ${p.annualPerMonth} per month when you pay ${p.annualTotal} for the year — a saving of ${p.annualSaving}, about ${p.annualSavingPercent}%. That is one price for everything: unlimited menus, unlimited items, unlimited views, three menu languages and all updates.${p.monthlyAed ? ` In dirhams it is ${p.monthlyAed} a month or ${p.annualTotalAed} a year.` : ' Billing is in US dollars.'}`
+	`Astro-Menu is ${p.monthly} per month, or ${p.annualTotal} per year — a saving of ${p.annualSaving}, about ${p.annualSavingPercent}%. That is one price for everything: unlimited menus, unlimited items, unlimited views, three menu languages and all updates.`
 
 const costAr = (p: PriceBook) =>
-	`سعر استرو منيو ${p.monthly} بالشهر، أو ${p.annualPerMonth} بالشهر إذا دفعت ${p.annualTotal} سنويًا — يعني توفير ${p.annualSaving}، أي حوالي ${p.annualSavingPercent}٪. وهذا السعر يشمل كل شيء: قوائم غير محدودة، أصناف غير محدودة، مشاهدات غير محدودة، تلات لغات للمنيو وكل التحديثات.${p.monthlyAed ? ` بالدرهم، السعر ${p.monthlyAed} بالشهر أو ${p.annualTotalAed} بالسنة.` : ' الفوترة بالدولار الأمريكي.'}`
+	`سعر استرو منيو ${p.monthly} بالشهر، أو ${p.annualTotal} سنويًا — يعني توفير ${p.annualSaving}، أي حوالي ${p.annualSavingPercent}٪. وهذا السعر يشمل كل شيء: قوائم غير محدودة، أصناف غير محدودة، مشاهدات غير محدودة، تلات لغات للمنيو وكل التحديثات.`
 
 /**
  * Grouped for /faq, and a subset is pulled onto the home page. Everything here
@@ -59,11 +52,11 @@ export const FAQ_GROUPS: FaqGroup[] = [
 		items: [
 			{
 				q: 'How much does Astro-Menu cost?',
-				a: cost(PRICES.global),
-				aSy: cost(PRICES.sy),
+				a: cost(PRICE),
+				aUsd: cost(PRICES.USD),
 				qAr: 'كم سعر اشتراك استرو منيو؟',
-				aAr: costAr(PRICES.global),
-				aArSy: costAr(PRICES.sy)
+				aAr: costAr(PRICE),
+				aArUsd: costAr(PRICES.USD)
 			},
 			{
 				q: 'Do you take a commission on orders?',

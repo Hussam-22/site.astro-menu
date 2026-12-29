@@ -12,9 +12,8 @@ import Cross from '../components/ui/Cross.astro'
 import FaqList from '../components/ui/FaqList.astro'
 import CtaBand from '../components/ui/CtaBand.astro'
 import PricingCard from '../components/PricingCard.astro'
-import RegionNote from '../components/ui/RegionNote.astro'
 import { Image } from 'astro:assets'
-import { SITE, PRICE, regionalText } from '../config/site'
+import { SITE, PRICE, priceText } from '../config/site'
 import {
 	PILLARS,
 	VENUES,
@@ -61,13 +60,13 @@ const schema = [
 		offers: {
 			'@type': 'Offer',
 			price: String(PRICE.monthlyAmount),
-			priceCurrency: 'USD',
+			priceCurrency: PRICE.currency,
 			url: `${SITE.domain}/pricing`,
 			availability: 'https://schema.org/InStock',
 			priceSpecification: {
 				'@type': 'UnitPriceSpecification',
 				price: String(PRICE.monthlyAmount),
-				priceCurrency: 'USD',
+				priceCurrency: PRICE.currency,
 				unitCode: 'MON',
 				billingIncrement: 1
 			}
@@ -125,7 +124,7 @@ const schema = [
 					</div>
 					<p
 						class="text-ink-faint mt-4 text-base"
-						set:html={regionalText(
+						set:html={priceText(
 							(p) => `No card required · ${p.monthly} a month after · Cancel any time`
 						)}
 					/>
@@ -425,15 +424,14 @@ const schema = [
 		<SectionHead
 			eyebrow="Pricing"
 			title="One plan. Everything in it."
-			lede={regionalText(
+			lede={priceText(
 				(p) =>
-					`${p.monthly} a month, or ${p.annualPerMonth} a month paid yearly. Every competitor in this market makes you ask for a quote — here is the number.`
+					`${p.monthly} a month, or ${p.annualTotal} a year. Every competitor in this market makes you ask for a quote — here is the number.`
 			)}
 			align="center"
 		/>
 		<div class="mt-12">
 			<PricingCard compact />
-			<RegionNote />
 		</div>
 
 		<div class="mx-auto mt-16 max-w-4xl">
@@ -466,7 +464,7 @@ const schema = [
 	     for something a customer said. -->
 	<Section tone="sunk" ruled id="customers">
 		<SectionHead eyebrow="Real venues" title="They’re using Astro-Menu right now" />
-		<div class="mt-14 grid gap-7 lg:grid-cols-3">
+		<div class="mx-auto mt-14 grid max-w-5xl gap-7 md:grid-cols-2">
 			{
 				VENUES.map((v) => {
 					const t = testimonialFor(v.id)

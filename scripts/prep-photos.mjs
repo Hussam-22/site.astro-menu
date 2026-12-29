@@ -63,7 +63,6 @@ const MAP = {
  * source rather than assumed white: Foamy's lockup sits on cream.
  */
 const LOGOS = {
-	'number-8': 'number-8.webp',
 	'foamy-cafe': 'foamy-cafe.webp',
 	'carb-protein': 'carb-protine.webp'
 }
@@ -84,9 +83,7 @@ for (const [slot, [file, ratio, width, position]] of Object.entries(MAP)) {
 console.log(`\n${Object.keys(MAP).length} images, ${Math.round(total / 1024)}KB total`)
 
 const LOGO_SIZE = 480
-/** Fraction of the square the mark is allowed to occupy; the rest is margin.
-    Number Eight's mark is a circle that trims flush to its own edge, so
-    without this it would collide with the rounded tile it sits in. */
+/** Fraction of the square the mark is allowed to occupy; the rest is margin. */
 const LOGO_FILL = 0.8
 for (const [slot, file] of Object.entries(LOGOS)) {
 	const src = sharp(SRC + file)

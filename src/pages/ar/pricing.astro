@@ -10,18 +10,16 @@ import FaqList from '../../components/ui/FaqList.astro'
 import CtaBand from '../../components/ui/CtaBand.astro'
 import Sticker from '../../components/ui/Sticker.astro'
 import Price from '../../components/ui/Price.astro'
-import Regional from '../../components/ui/Regional.astro'
-import RegionNote from '../../components/ui/RegionNote.astro'
-import { SITE, PRICE, PRICES } from '../../config/site'
+import { SITE, PRICE } from '../../config/site'
 import { NOT_INCLUDED } from '../../data/plan'
 import { FAQ_GROUPS } from '../../data/faqs'
 import { crumbSchema, faqSchema } from '../../utils/schema'
 
 const pricingGroup = FAQ_GROUPS.find((g) => g.heading === 'Pricing')!
-const pricingFaqs = pricingGroup.items.map((f) => ({ ...f, q: f.qAr, a: f.aAr, aSy: f.aArSy }))
+const pricingFaqs = pricingGroup.items.map((f) => ({ ...f, q: f.qAr, a: f.aAr, aUsd: f.aArUsd }))
 
 const title = `الأسعار — ${PRICE.monthly} شهريًا، باقة واحدة`
-const description = `${PRICE.monthly} شهريًا، أو ${PRICE.annualPerMonth} شهريًا عند الدفع سنويًا (${PRICE.annualTotal}). قوائم طعام وأصناف ومشاهدات غير محدودة. بلا رسوم إعداد، بلا عمولة، بلا عقد.`
+const description = `${PRICE.monthly} شهريًا، أو ${PRICE.annualTotal} سنويًا. قوائم طعام وأصناف ومشاهدات غير محدودة. بلا رسوم إعداد، بلا عمولة، بلا عقد.`
 
 const product = {
 	'@context': 'https://schema.org',
@@ -35,7 +33,7 @@ const product = {
 			'@type': 'Offer',
 			name: 'شهري',
 			price: String(PRICE.monthlyAmount),
-			priceCurrency: 'USD',
+			priceCurrency: PRICE.currency,
 			url: `${SITE.domain}/ar/pricing`,
 			availability: 'https://schema.org/InStock'
 		},
@@ -43,7 +41,7 @@ const product = {
 			'@type': 'Offer',
 			name: 'سنوي',
 			price: String(PRICE.annualTotalAmount),
-			priceCurrency: 'USD',
+			priceCurrency: PRICE.currency,
 			url: `${SITE.domain}/ar/pricing`,
 			availability: 'https://schema.org/InStock'
 		}
@@ -81,7 +79,6 @@ const product = {
 		</div>
 		<div class="mt-12">
 			<PricingCard id="plan" as="h2" />
-			<RegionNote />
 		</div>
 	</Section>
 
@@ -119,7 +116,6 @@ const product = {
 					title="قارنها بفاتورة المطبعة،<br />مو بسعر برنامج"
 					lede="أغلب المطاعم ما بتختار بين تطبيقين. هي بتختار بين اشتراك وفاتورة مطبعة."
 				/>
-				{/* Print figures come from the price book — they differ by region. */}
 				<p class="text-ink-soft mt-6 text-lg text-pretty">
 					مطعم بيعيد طباعة منيوه {PRICE.printRunsPerYear} مرات بالسنة بحوالي <Price
 						field="printCostPerRun"
@@ -132,42 +128,35 @@ const product = {
 				</p>
 			</div>
 
-			<div class="bg-card slab-lg rounded-[1.5rem] p-8">
+			<div class="bg-card slab-lg min-w-0 rounded-[1.5rem] p-5 sm:p-8">
 				<dl class="tabular divide-line divide-y">
-					<div class="flex items-baseline justify-between gap-6 pb-5">
+					<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 pb-5">
 						<dt class="text-lg font-bold">استرو منيو، فوترة سنوية</dt>
-						<dd class="font-display text-3xl">
+						<dd class="whitespace-nowrap font-display text-3xl">
 							<Price field="annualTotal" /><span class="text-lg">/سنويًا</span>
 						</dd>
 					</div>
-					<div class="flex items-baseline justify-between gap-6 py-5">
+					<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-5">
 						<dt class="text-lg font-bold">استرو منيو، فوترة شهرية</dt>
-						<dd class="font-display text-3xl">
+						<dd class="whitespace-nowrap font-display text-3xl">
 							<Price field="monthly" /><span class="text-lg">/شهريًا</span>
 						</dd>
 					</div>
-					<div class="flex items-baseline justify-between gap-6 py-5">
+					<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-5">
 						<dt class="text-ink-soft text-lg">إنفاق طباعة توضيحي</dt>
-						<dd class="font-display text-ink-soft text-3xl">
+						<dd class="whitespace-nowrap font-display text-ink-soft text-3xl">
 							<Price field="printYear" /><span class="text-lg">/سنويًا</span>
 						</dd>
 					</div>
-					<div class="flex items-baseline justify-between gap-6 pt-5">
+					<div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 pt-5">
 						<dt class="text-lg font-bold">العمولة التي نأخذها</dt>
-						<dd class="font-display text-go text-3xl">{PRICE.zero}</dd>
+						<dd class="whitespace-nowrap font-display text-go text-3xl"><Price field="zero" /></dd>
 					</div>
 				</dl>
 				<ul class="border-line mt-7 space-y-3 border-t pt-6">
 					<li class="flex items-start gap-3 text-lg">
 						<Check class="text-go mt-1.5" />
 						<span>إعادة الطباعة بعد تغيير السعر: غير محدودة، ومجانًا تمامًا</span>
-					</li>
-					<li class="flex items-start gap-3 text-lg">
-						<Check class="text-go mt-1.5" />
-						<Regional region="global">
-							بالدرهم: {PRICES.global.monthlyAed} شهريًا، {PRICES.global.annualTotalAed} سنويًا
-						</Regional>
-						<Regional region="sy">الفوترة بالدولار الأمريكي، مهما كانت بطاقتك</Regional>
 					</li>
 				</ul>
 			</div>

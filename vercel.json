@@ -7,13 +7,6 @@
 		{ "source": "/docs/:path*", "destination": "/features", "permanent": true },
 
 		{
-			"source": "/blog/qr-menus-in-hotel-and-hospitality",
-			"destination": "/blog/how-to-make-a-qr-code-menu",
-			"permanent": false
-		},
-		{ "source": "/blog/phygital-restaurant", "destination": "/features", "permanent": false },
-
-		{
 			"source": "/blog/accessibility-in-digital-menus",
 			"destination": "/blog/how-to-structure-a-menu-that-sells",
 			"permanent": true

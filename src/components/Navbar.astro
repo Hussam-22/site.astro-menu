@@ -1,5 +1,6 @@
 ---
 import { NAV, SITE } from '../config/site'
+import CurrencySelect from './ui/CurrencySelect.astro'
 import Button from './ui/Button.astro'
 import { getLangFromUrl, useTranslations, localizePath } from '../i18n/ui'
 
@@ -28,10 +29,10 @@ const isCurrent = (p: string) => {
 <header class="sticky top-0 z-50">
 	<div class="bg-paper/90 border-ink border-b-[2.5px] backdrop-blur-xl">
 		<nav
-			class="mx-auto flex h-18 max-w-7xl items-center justify-between gap-6 px-5 lg:px-8"
+			class="mx-auto flex h-18 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-4 sm:px-5 lg:px-8"
 			aria-label="Main"
 		>
-			<a href={home} class="flex shrink-0 items-center gap-2" aria-label={`${SITE.name} home`}>
+			<a href={home} class="flex shrink-0 items-center gap-1 min-[360px]:gap-2" aria-label={`${SITE.name} home`}>
 				<span class="brand-gradient border-ink grid h-9 w-9 place-items-center rounded-xl border-[2.5px] text-white">
 					<svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" aria-hidden="true">
 						<path
@@ -42,7 +43,7 @@ const isCurrent = (p: string) => {
 						<path d="M14 14h2.5v2.5H14zM17.5 17.5H20V20h-2.5z" fill="currentColor"></path>
 					</svg>
 				</span>
-				<span class="font-display text-2xl">Astro-Menu</span>
+				<span class="font-display text-xl min-[360px]:text-2xl">Astro-Menu</span>
 			</a>
 
 			<ul class="hidden items-center gap-1 lg:flex">
@@ -53,7 +54,7 @@ const isCurrent = (p: string) => {
 								href={localizePath(item.path, lang)}
 								aria-current={isCurrent(item.path) ? 'page' : undefined}
 								class:list={[
-									'hover:bg-paper-2 rounded-full px-4 py-2 text-lg font-semibold transition-colors',
+									'hover:bg-paper-2 rounded-full px-2 py-2 text-lg xl:px-4 font-semibold transition-colors',
 									isCurrent(item.path) ? 'text-brand-text' : 'text-ink'
 								]}
 							>
@@ -64,7 +65,8 @@ const isCurrent = (p: string) => {
 				}
 			</ul>
 
-			<div class="hidden items-center gap-3 lg:flex">
+			<div class="hidden items-center gap-2 lg:flex">
+				<CurrencySelect />
 				<a
 					href={switchHref}
 					class="text-ink hover:text-brand-text px-2 text-lg font-bold transition-colors"
@@ -81,6 +83,7 @@ const isCurrent = (p: string) => {
 				<Button href={SITE.signupUrl} size="sm">{t('nav.startFree')}</Button>
 			</div>
 
+			<div class="ms-auto lg:hidden"><CurrencySelect /></div>
 			<!-- Checkbox toggle: the mobile menu opens with no JavaScript at all. -->
 			<input type="checkbox" id="nav-open" class="peer hidden" />
 			<label

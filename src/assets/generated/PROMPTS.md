@@ -184,7 +184,7 @@ daylight treatment across all six.
 
 **There is no avatar slot any more. Do not add one back.**
 
-Saeed and Mayed are real named customers who gave real testimonials. An
+Mayed is a real customer who gave a testimonial. An
 AI-generated face presented as a real person's photograph is a
 misrepresentation, and it is the kind of thing that costs a lot of trust if
 anyone notices. Rather than invent faces, the venues supplied their own logos,
@@ -192,7 +192,6 @@ which is what the testimonial cards and the `/demo` venue grid now show:
 
 | Venue | File | Where |
 | --- | --- | --- |
-| Number Eight Speciality Coffee | `src/assets/logos/number-8.webp` | home testimonial, `/demo` |
 | Foamy Coffee Cafe | `src/assets/logos/foamy-cafe.webp` | home testimonial, `/demo` |
 | Carb & Protein Healthy Restaurant | `src/assets/logos/carb-protein.webp` | `/demo`, macros screenshot credit |
 

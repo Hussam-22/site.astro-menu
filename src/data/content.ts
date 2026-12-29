@@ -48,27 +48,12 @@ export const PILLARS = [
  */
 export const VENUES = [
 	{
-		id: 'number-eight',
-		name: 'Number Eight Speciality Coffee',
-		kind: 'Speciality coffee shop',
-		logo: 'number-8',
-		blurb:
-			'Number Eight Speciality Coffee in Al Ain, serving a wide selection of specialty coffee and café favourites.',
-		menuUrl:
-			'https://menu.astro-menu.com/qr-menu?businessProfileID=mbiRz8YmVGjOTvtknUOq&branchID=2EKctRFUaA06pGIvAT2D&tableID=upxdTRj5NaTRl68f6ly0',
-		nameAr: 'نمبر إيت للقهوة المختصة',
-		kindAr: 'مقهى قهوة مختصة',
-		blurbAr:
-			'نمبر إيت للقهوة المختصة في العين، يقدّم تشكيلة واسعة من القهوة المختصة ومفضلات المقاهي.'
-	},
-	{
 		id: 'foamy',
 		name: 'Foamy Coffee Cafe',
 		kind: 'Mobile coffee truck',
 		logo: 'foamy-cafe',
 		blurb: 'A coffee truck menu that moves with the truck — edited from a phone between pitches.',
-		menuUrl:
-			'https://menu.astro-menu.com/qr-menu/?businessProfileID=mbiRz8YmVGjOTvtknUOq&branchID=2EKctRFUaA06pGIvAT2D&tableID=upxdTRj5NaTRl68f6ly0',
+		menuUrl: SITE.demoVenueUrl,
 		nameAr: 'فومي كوفي كافيه',
 		kindAr: 'شاحنة قهوة متنقلة',
 		blurbAr: 'قائمة شاحنة قهوة تتنقل مع الشاحنة — تُعدَّل من الهاتف بين موقع وآخر.'
@@ -81,7 +66,7 @@ export const VENUES = [
 		blurb:
 			'An Abu Dhabi restaurant whose menu is built around a goal rather than a cuisine — meals balanced for weight loss or weight gain, every dish tagged with calories, carbs, fat and protein, plus multi-day plans. The macros screenshot on this site is theirs.',
 		menuUrl:
-			'https://menu.astro-menu.com/qr-menu/?businessProfileID=QpPFdtogRHoWo1uL0KGe&branchID=2EKctRFUaA06pGIvAT2D&tableID=upxdTRj5NaTRl68f6ly0',
+			'https://menu.astro-menu.com/qr-menu?businessProfileID=QpPFdtogRHoWo1uL0KGe&branchID=2EKctRFUaA06pGIvAT2D&tableID=upxdTRj5NaTRl68f6ly0',
 		nameAr: 'كارب آند بروتين مطعم صحي',
 		kindAr: 'مطعم صحي',
 		blurbAr:
@@ -108,16 +93,6 @@ export const testimonialFor = (id: VenueId) => TESTIMONIALS.find((t) => t.venueI
  * their live menu — so a venue can never end up wearing another one's mark.
  */
 export const TESTIMONIALS = [
-	{
-		venueId: 'number-eight' as const,
-		person: 'Saeed',
-		role: 'Owner',
-		quote:
-			'Astro-Menu transformed the way our customers interact with our menu. With more than 120 items, it used to take time for people to find what they wanted, but the filtering and clean layout changed everything. Customers can now browse, sort, and locate their preferred drinks or pastries in seconds. This has noticeably reduced ordering time and kept the flow moving smoothly, especially during peak hours.',
-		roleAr: 'صاحب المكان',
-		quoteAr:
-			'غيّرت استرو منيو الطريقة التي يتفاعل بها عملاؤنا مع قائمتنا. مع أكثر من 120 صنفًا، كان الأمر يستغرق وقتًا حتى يجد الناس ما يريدون، لكن الفلترة والتصميم الواضح غيّرا كل شيء. أصبح بإمكان العملاء الآن التصفح والفرز وإيجاد مشروبهم أو حلواهم المفضلة خلال ثوانٍ. هذا خفّض وقت الطلب بشكل ملحوظ وحافظ على انسيابية الحركة، خصوصًا في أوقات الذروة.'
-	},
 	{
 		venueId: 'foamy' as const,
 		person: 'Mayed',
@@ -330,7 +305,6 @@ export const SCREENS = [
 		title: 'Calories and macros',
 		body: 'Per item, if you want them — calories, carbs, fat and protein.',
 		tall: false,
-		/** Not Number Eight's menu, so it is credited to the venue it belongs to. */
 		credit: 'carb-protein' as const,
 		titleAr: 'السعرات الحرارية والعناصر الغذائية',
 		bodyAr:

@@ -8,6 +8,7 @@
  *
  * Run: node scripts/make-og.mjs
  */
+import { PRICE } from '../src/config/site.ts'
 import { chromium } from 'playwright'
 import { readFile, writeFile, mkdir } from 'node:fs/promises'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -59,7 +60,7 @@ p{font-size:30px;color:#5b5148;margin-top:26px;max-width:22ch}
     <h1>The menu they<br>actually read<span class="dot">.</span></h1>
     <p>A fast, photo-led QR menu you change in seconds.</p>
     <div class="pills">
-      <span class="pill o">$15.99 / month</span>
+      <span class="pill o">${PRICE.monthly} / month</span>
       <span class="pill r">No commission</span>
       <span class="pill w">No app</span>
     </div>

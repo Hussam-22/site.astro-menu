@@ -1,0 +1,38 @@
+---
+import { CURRENCIES } from '../../config/site'
+import { getLangFromUrl } from '../../i18n/ui'
+
+const isAr = getLangFromUrl(Astro.url) === 'ar'
+---
+
+<select
+	data-currency-select
+	dir="ltr"
+	aria-label={isAr ? 'عملة العرض' : 'Display currency'}
+	class="border-ink bg-paper text-ink cursor-pointer rounded-full border-2 px-3 py-1.5 text-base font-bold"
+>
+	{CURRENCIES.map((currency) => <option value={currency}>{currency}</option>)}
+</select>
+
+<script>
+	const root = document.documentElement
+	const selectors = document.querySelectorAll<HTMLSelectElement>('[data-currency-select]')
+
+	function syncCurrency() {
+		for (const select of selectors) select.value = root.dataset.currency ?? 'AED'
+	}
+
+	for (const select of selectors) {
+		select.addEventListener('change', () => {
+			root.dataset.currency = select.value
+			syncCurrency()
+			try {
+				localStorage.setItem('am-currency', select.value)
+			} catch {
+				// The current page still switches when storage is blocked.
+			}
+		})
+	}
+	syncCurrency()
+	window.addEventListener('pageshow', syncCurrency)
+</script>

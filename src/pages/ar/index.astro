@@ -12,9 +12,8 @@ import Cross from '../../components/ui/Cross.astro'
 import FaqList from '../../components/ui/FaqList.astro'
 import CtaBand from '../../components/ui/CtaBand.astro'
 import PricingCard from '../../components/PricingCard.astro'
-import RegionNote from '../../components/ui/RegionNote.astro'
 import { Image } from 'astro:assets'
-import { SITE, PRICE, regionalText } from '../../config/site'
+import { SITE, PRICE, priceText } from '../../config/site'
 import {
 	PILLARS,
 	VENUES,
@@ -36,7 +35,7 @@ const screenFiles = import.meta.glob<{ default: ImageMetadata }>('../../assets/s
 const screenshot = (file: string) =>
 	screenFiles[`../../assets/screens/${file}`]?.default as ImageMetadata
 
-const homeFaqsAr = HOME_FAQS.map((f) => ({ ...f, q: f.qAr, a: f.aAr, aSy: f.aArSy }))
+const homeFaqsAr = HOME_FAQS.map((f) => ({ ...f, q: f.qAr, a: f.aAr, aUsd: f.aArUsd }))
 
 const title = 'قائمة QR للمطاعم والمقاهي'
 const description = `حوّل قائمة مطعمك إلى منيو QR بالصور، تعدّلها بنفسك خلال ثوانٍ وتظهر فورًا لزبائنك — بتلات لغات، من رمز واحد لا يحتاج إعادة طباعة. ${PRICE.monthly} شهريًا، بلا عمولة.`
@@ -63,13 +62,13 @@ const schema = [
 		offers: {
 			'@type': 'Offer',
 			price: String(PRICE.monthlyAmount),
-			priceCurrency: 'USD',
+			priceCurrency: PRICE.currency,
 			url: `${SITE.domain}/ar/pricing`,
 			availability: 'https://schema.org/InStock',
 			priceSpecification: {
 				'@type': 'UnitPriceSpecification',
 				price: String(PRICE.monthlyAmount),
-				priceCurrency: 'USD',
+				priceCurrency: PRICE.currency,
 				unitCode: 'MON',
 				billingIncrement: 1
 			}
@@ -127,7 +126,7 @@ const schema = [
 					</div>
 					<p
 						class="text-ink-faint mt-4 text-base"
-						set:html={regionalText(
+						set:html={priceText(
 							(p) => `بلا بطاقة مطلوبة · ${p.monthly} شهريًا بعدها · ألغِ في أي وقت`
 						)}
 					/>
@@ -425,15 +424,14 @@ const schema = [
 		<SectionHead
 			eyebrow="الأسعار"
 			title="باقة واحدة. كل شيء فيها."
-			lede={regionalText(
+			lede={priceText(
 				(p) =>
-					`${p.monthly} شهريًا، أو ${p.annualPerMonth} شهريًا عند الدفع سنويًا. كل منافس في هذا السوق يطلب منك طلب عرض سعر — إليك الرقم مباشرة.`
+					`${p.monthly} شهريًا، أو ${p.annualTotal} سنويًا. كل منافس في هذا السوق يطلب منك طلب عرض سعر — إليك الرقم مباشرة.`
 			)}
 			align="center"
 		/>
 		<div class="mt-12">
 			<PricingCard compact />
-			<RegionNote />
 		</div>
 
 		<div class="mx-auto mt-16 max-w-4xl">
@@ -463,7 +461,7 @@ const schema = [
 	     instead of a blockquote. -->
 	<Section tone="sunk" ruled id="customers">
 		<SectionHead eyebrow="منشآت حقيقية" title="عم يستخدَموا استرو منيو هلأ" />
-		<div class="mt-14 grid gap-7 lg:grid-cols-3">
+		<div class="mx-auto mt-14 grid max-w-5xl gap-7 md:grid-cols-2">
 			{
 				VENUES.map((v) => {
 					const t = testimonialFor(v.id)
